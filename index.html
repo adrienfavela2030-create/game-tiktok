@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Snowed In</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <div id="hud">
+      <div class="hud-card">
+        <span>SNOW REMAINING</span>
+        <strong id="snowCount">200,000,000</strong>
+      </div>
+      <div class="hud-card">
+        <span>HOUSE STATUS</span>
+        <strong id="houseStatus">BURIED</strong>
+      </div>
+      <div id="resetTimer" hidden>
+        RESET IN <strong id="timerValue">60</strong>s
+      </div>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <section id="giftPanel">
+      <header>
+        <div>
+          <h2>LIVE GIFTS</h2>
+          <p>Tap after someone sends a gift</p>
+        </div>
+        <span class="live-label">MANUAL</span>
+      </header>
+      <div id="giftList">
+        <button class="gift" data-gift="rose">
+          <img src="assets/rose.png" alt="Rose">
+          <span>Rose</span><small>1 coin</small>
+          <b>+5,000 snow</b>
+        </button>
+        <button class="gift" data-gift="finger-heart">
+          <img src="assets/finger-heart.png" alt="Finger Heart">
+          <span>Finger Heart</span><small>5 coins</small>
+          <b>+25,000 snow</b>
+        </button>
+        <button class="gift" data-gift="perfume">
+          <img src="assets/perfume.png" alt="Perfume">
+          <span>Perfume</span><small>20 coins</small>
+          <b>+100,000 snow</b>
+        </button>
+        <button class="gift" data-gift="doughnut">
+          <img src="assets/doughnut.png" alt="Doughnut">
+          <span>Doughnut</span><small>30 coins</small>
+          <b>+150,000 snow</b>
+        </button>
+        <button class="gift" data-gift="hand-heart">
+          <img src="assets/hand-heart-placeholder.png" alt="Hand Heart">
+          <span>Hand Heart</span><small>100 coins</small>
+          <b>+500,000 snow</b>
+        </button>
+        <button class="gift" data-gift="corgi">
+          <img src="assets/corgi.png" alt="Corgi">
+          <span>Corgi</span><small>299 coins</small>
+          <b>+1,495,000 snow</b>
+        </button>
+        <button class="gift" data-gift="galaxy">
+          <img src="assets/galaxy.png" alt="Galaxy">
+          <span>Galaxy</span><small>1,000 coins</small>
+          <b>+5,000,000 snow</b>
+        </button>
+        <button class="gift" data-gift="fireworks">
+          <img src="assets/fireworks-placeholder.png" alt="Fireworks">
+          <span>Fireworks</span><small>1,088 coins</small>
+          <b>+5,440,000 snow</b>
+        </button>
+        <button class="gift" data-gift="whale-diving">
+          <img src="assets/whale-diving.png" alt="Whale Diving">
+          <span>Whale Diving</span><small>2,150 coins</small>
+          <b>+10,750,000 snow</b>
+        </button>
+        <button class="gift special-gift" data-gift="lion">
+          <img src="assets/lion.png" alt="Lion">
+          <span>Lion</span><small>29,999 coins</small>
+          <b>START 60-SECOND RESET</b>
+        </button>
+      </div>
+    </section>
+
+    <div id="controls">
+      <div id="movement">
+        <button data-move="forward">▲</button>
+        <div>
+          <button data-move="left">◀</button>
+          <button data-move="backward">▼</button>
+          <button data-move="right">▶</button>
+        </div>
+      </div>
+      <button id="meltButton">HOLD TO MELT SNOW</button>
+    </div>
+
+    <button id="saveReset" hidden>SAVE RESET</button>
+    <div id="message"></div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
