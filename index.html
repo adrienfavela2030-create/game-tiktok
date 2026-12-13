@@ -3,62 +3,149 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
   <title>Snowed In</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="game"></div>
+  <main id="game"></main>
 
   <section class="hud">
-    <div class="stat">
-      <span>SNOW REMAINING</span>
-      <strong id="snowCount">200,000,000</strong>
-    </div>
-    <div class="stat">
-      <span>HOUSE STATUS</span>
-      <strong id="houseStatus">Snowed In</strong>
-    </div>
-    <div class="stat" id="timerBox" hidden>
-      <span>RESET COUNTDOWN</span>
-      <strong id="timerValue">60</strong>
+    <div class="brand">SNOWED <span>IN</span></div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">SNOW LEFT</span>
+        <strong id="snowCount">200,000,000</strong>
+      </div>
+
+      <div class="stat">
+        <span class="stat-label">HOUSE STATUS</span>
+        <strong id="houseStatus">Snowed In</strong>
+      </div>
+
+      <div class="stat">
+        <span class="stat-label">MELT TIME</span>
+        <strong id="meltTime">15:00</strong>
+      </div>
+
+      <div class="stat timer-stat" id="timerBox" hidden>
+        <span class="stat-label">RESET IN</span>
+        <strong id="timerValue">60</strong>
+      </div>
     </div>
   </section>
 
-  <div id="message" class="message"></div>
+  <button id="giftToggle" class="gift-toggle" type="button">
+    <span class="gift-toggle-icon">✦</span>
+    <span>GIFTS</span>
+  </button>
 
-  <aside class="gift-panel">
-    <h2>LIVE GIFTS</h2>
-    <p class="hint">Tap after a gift appears on your LIVE</p>
+  <aside id="giftPanel" class="gift-panel" aria-hidden="true">
+    <div class="gift-panel-header">
+      <div>
+        <div class="panel-eyebrow">LIVE CONTROL</div>
+        <h2>Manual gifts</h2>
+      </div>
+      <button id="closeGifts" class="close-gifts" type="button" aria-label="Close gifts">×</button>
+    </div>
+
+    <p class="gift-note">Tap a gift after it appears on your LIVE.</p>
+
     <div class="gift-list">
-      <button class="gift" data-gift="rose"><span>🌹</span><b>Rose</b><small>1 coin</small></button>
-      <button class="gift" data-gift="finger-heart"><span>🫰</span><b>Finger Heart</b><small>5 coins</small></button>
-      <button class="gift" data-gift="perfume"><span>🧴</span><b>Perfume</b><small>20 coins</small></button>
-      <button class="gift" data-gift="doughnut"><span>🍩</span><b>Doughnut</b><small>30 coins</small></button>
-      <button class="gift" data-gift="hand-heart"><span>🫶</span><b>Hand Heart</b><small>100 coins</small></button>
-      <button class="gift" data-gift="corgi"><span>🐕</span><b>Corgi</b><small>299 coins</small></button>
-      <button class="gift" data-gift="galaxy"><span>🌌</span><b>Galaxy</b><small>1,000 coins</small></button>
-      <button class="gift" data-gift="fireworks"><span>🎆</span><b>Fireworks</b><small>1,088 coins</small></button>
-      <button class="gift" data-gift="whale-diving"><span>🐳</span><b>Whale Diving</b><small>2,150 coins</small></button>
-      <button class="gift special" data-gift="moon-bear"><span>🐻</span><b>Moon Bear</b><small>5,000 coins · STARTS RESET</small></button>
-      <button class="gift special" data-gift="flying-jets"><img src="https://beetgames.com/images/gifts/flying_jets.webp" alt=""><b>Flying Jets</b><small>5,000 coins · SAVES HOUSE</small></button>
-      <button class="gift" data-gift="lion"><span>🦁</span><b>Lion</b><small>29,999 coins</small></button>
+      <button class="gift" data-gift="rose" type="button">
+        <span class="gift-art">🌹</span>
+        <b>Rose</b>
+        <small>1 coin · +5K snow</small>
+      </button>
+
+      <button class="gift" data-gift="finger-heart" type="button">
+        <span class="gift-art">🫰</span>
+        <b>Finger Heart</b>
+        <small>5 coins · +25K</small>
+      </button>
+
+      <button class="gift" data-gift="perfume" type="button">
+        <span class="gift-art">🧴</span>
+        <b>Perfume</b>
+        <small>20 coins · +100K</small>
+      </button>
+
+      <button class="gift" data-gift="doughnut" type="button">
+        <span class="gift-art">🍩</span>
+        <b>Doughnut</b>
+        <small>30 coins · +150K</small>
+      </button>
+
+      <button class="gift" data-gift="hand-heart" type="button">
+        <span class="gift-art">🫶</span>
+        <b>Hand Heart</b>
+        <small>100 coins · +500K</small>
+      </button>
+
+      <button class="gift" data-gift="corgi" type="button">
+        <span class="gift-art">🐕</span>
+        <b>Corgi</b>
+        <small>299 coins · +1.495M</small>
+      </button>
+
+      <button class="gift" data-gift="galaxy" type="button">
+        <span class="gift-art">🌌</span>
+        <b>Galaxy</b>
+        <small>1,000 coins · +5M</small>
+      </button>
+
+      <button class="gift" data-gift="fireworks" type="button">
+        <span class="gift-art">🎆</span>
+        <b>Fireworks</b>
+        <small>1,088 coins · +5.44M</small>
+      </button>
+
+      <button class="gift" data-gift="whale-diving" type="button">
+        <span class="gift-art">🐳</span>
+        <b>Whale Diving</b>
+        <small>2,150 coins · +10.75M</small>
+      </button>
+
+      <button class="gift special-gift" data-gift="moon-bear" type="button">
+        <span class="gift-art">🐻</span>
+        <b>Moon Bear</b>
+        <small>5,000 coins · START RESET</small>
+      </button>
+
+      <button class="gift special-gift" data-gift="flying-jets" type="button">
+        <img class="gift-image" src="https://beetgames.com/images/gifts/flying_jets.webp" alt="">
+        <b>Flying Jets</b>
+        <small>5,000 coins · SAVE HOUSE</small>
+      </button>
+
+      <button class="gift" data-gift="lion" type="button">
+        <span class="gift-art">🦁</span>
+        <b>Lion</b>
+        <small>29,999 coins · +149.995M</small>
+      </button>
     </div>
   </aside>
 
-  <div class="controls">
-    <div class="movement">
-      <button data-move="forward">▲</button>
-      <div>
-        <button data-move="left">◀</button>
-        <button data-move="backward">▼</button>
-        <button data-move="right">▶</button>
-      </div>
-    </div>
-    <button id="meltButton" class="melt">HOLD TO MELT</button>
+  <div id="joystickZone" aria-label="Movement area"></div>
+  <div id="joystickBase" class="joystick-base">
+    <div id="joystickKnob" class="joystick-knob"></div>
   </div>
 
-  <button id="saveReset" class="test-save">TEST SAVE</button>
+  <div class="crosshair" aria-hidden="true">
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="bottom-hint" id="aimHint">Aim at a snow pile to melt it</div>
+
+  <button id="meltButton" class="melt-button" type="button">
+    <span class="melt-symbol">◉</span>
+    <span>HOLD TO MELT</span>
+  </button>
+
+  <div id="message" class="message"></div>
 
   <script type="module" src="game.js"></script>
 </body>
