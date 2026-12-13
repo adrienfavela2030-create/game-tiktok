@@ -2,7 +2,7 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 const STARTING_SNOW = 200000000;
-const MELT_RATE = 1800000;
+const MELT_RATE = 222222;
 const SNOW_PER_COIN = 5000;
 
 let snow = STARTING_SNOW;
